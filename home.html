@@ -1,0 +1,569 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>MouseNEL - 主页</title>
+    <link rel="icon" href="/favicon.ico" type="image/x-icon">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+    <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Roboto:wght@400;500;700&display=swap">
+    <style>
+        :root,
+        body[data-theme="dark"] {
+            --bg-color: #0f1420;
+            --surface-color: #181f2e;
+            --border-color: #2a3448;
+            --text-main: #e8eef8;
+            --text-muted: #8b9bb4;
+            --primary-color: #3b82f6;
+            --on-primary: #ffffff;
+            --error-bg: #3a1c1f;
+            --error-text: #ff6b6b;
+        }
+        body[data-theme="light"] {
+            --bg-color: #f4f7fb;
+            --surface-color: #ffffff;
+            --border-color: #dbe3ef;
+            --text-main: #1e293b;
+            --text-muted: #64748b;
+            --primary-color: #2563eb;
+            --on-primary: #ffffff;
+            --error-bg: #fee2e2;
+            --error-text: #dc2626;
+        }
+        * { box-sizing: border-box; }
+        html, body { margin: 0; padding: 0; min-height: 100vh; }
+        body {
+            background: var(--bg-color);
+            color: var(--text-main);
+            font-family: 'Roboto', -apple-system, BlinkMacSystemFont, "Segoe UI", "Microsoft YaHei", sans-serif;
+            display: flex;
+            transition: background .2s, color .2s;
+        }
+        .sidebar {
+            width: 240px;
+            background: var(--surface-color);
+            border-right: 1px solid var(--border-color);
+            padding: 20px 16px;
+            display: flex;
+            flex-direction: column;
+            min-height: 100vh;
+            position: sticky;
+            top: 0;
+            flex-shrink: 0;
+        }
+        .logo {
+            display: flex;
+            align-items: center;
+            font-size: 20px;
+            font-weight: 700;
+            color: var(--primary-color);
+            margin-bottom: 28px;
+            padding: 0 8px;
+        }
+        .logo img {
+            width: 28px;
+            height: 28px;
+            margin-right: 12px;
+            border-radius: 6px;
+            object-fit: contain;
+        }
+        .nav-menu { display: flex; flex-direction: column; gap: 6px; flex: 1; }
+        .nav-item {
+            display: flex;
+            align-items: center;
+            gap: 10px;
+            padding: 12px 14px;
+            border-radius: 8px;
+            color: var(--text-main);
+            text-decoration: none;
+            font-weight: 500;
+            transition: .2s;
+        }
+        .nav-item:hover { background: rgba(128, 128, 128, 0.12); }
+        .nav-item.active {
+            background: var(--primary-color);
+            color: var(--on-primary);
+        }
+        .sidebar-footer {
+            border-top: 1px solid var(--border-color);
+            padding-top: 16px;
+            color: var(--text-muted);
+            font-size: 13px;
+            text-align: center;
+        }
+        .sidebar-footer p { margin: 6px 0; }
+        .theme-btn {
+            width: 100%;
+            padding: 9px 12px;
+            border-radius: 8px;
+            border: 1px solid var(--border-color);
+            background: var(--bg-color);
+            color: var(--text-main);
+            cursor: pointer;
+            font-size: 14px;
+            margin-bottom: 8px;
+            transition: .2s;
+        }
+        .theme-btn:hover { border-color: var(--primary-color); color: var(--primary-color); }
+        .main-content {
+            flex: 1;
+            padding: 32px 40px;
+            overflow-y: auto;
+            max-width: 1100px;
+        }
+        .header { margin-bottom: 20px; }
+        .page-title {
+            margin: 0 0 8px;
+            font-size: 32px;
+            font-weight: 700;
+            color: var(--primary-color);
+        }
+        .page-subtitle { margin: 0; color: var(--text-muted); font-size: 15px; }
+        .warning-box {
+            display: flex;
+            align-items: center;
+            gap: 10px;
+            padding: 12px 16px;
+            border-radius: 10px;
+            background: rgba(59, 130, 246, 0.12);
+            border: 1px solid rgba(59, 130, 246, 0.35);
+            color: var(--text-main);
+            font-size: 14px;
+            margin-bottom: 22px;
+        }
+        .warning-box i { color: var(--primary-color); font-size: 16px; }
+        .card {
+            background: var(--surface-color);
+            border: 1px solid var(--border-color);
+            border-radius: 14px;
+            padding: 22px;
+            box-shadow: 0 4px 16px rgba(0, 0, 0, 0.12);
+        }
+        .launch-card { margin-bottom: 22px; }
+        .form-group { margin-bottom: 16px; }
+        .form-group label {
+            display: block;
+            margin-bottom: 8px;
+            font-weight: 500;
+            font-size: 14px;
+            color: var(--text-main);
+        }
+        .form-group label i { color: var(--primary-color); margin-right: 4px; }
+        select {
+            width: 100%;
+            padding: 11px 14px;
+            border-radius: 8px;
+            border: 1px solid var(--border-color);
+            background: var(--bg-color);
+            color: var(--text-main);
+            font-size: 14px;
+            outline: none;
+            transition: .2s;
+        }
+        select:focus { border-color: var(--primary-color); }
+        select:disabled { opacity: .6; cursor: not-allowed; }
+        .btn-launch {
+            background: var(--primary-color);
+            color: var(--on-primary);
+            border: none;
+            padding: 12px 20px;
+            border-radius: 50px;
+            font-size: 15px;
+            font-weight: 700;
+            cursor: pointer;
+            transition: .2s;
+            display: inline-flex;
+            align-items: center;
+            justify-content: center;
+            gap: 8px;
+        }
+        .btn-launch:hover:not(:disabled) { filter: brightness(1.08); transform: translateY(-1px); }
+        .btn-launch:disabled { opacity: .7; cursor: not-allowed; }
+        .info-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(240px, 1fr));
+            gap: 16px;
+        }
+        .info-card h3 {
+            margin: 0 0 14px;
+            font-size: 16px;
+            color: var(--primary-color);
+            display: flex;
+            align-items: center;
+            gap: 8px;
+        }
+        .info-row {
+            display: flex;
+            justify-content: space-between;
+            padding: 8px 0;
+            font-size: 14px;
+            border-bottom: 1px dashed var(--border-color);
+        }
+        .info-row:last-child { border-bottom: none; }
+        .info-label { color: var(--text-muted); }
+        .info-value { font-weight: 500; }
+        #log-box {
+            margin-top: 18px;
+            background: #0b0f19;
+            color: #9fe8b8;
+            border: 1px solid var(--border-color);
+            border-radius: 10px;
+            padding: 14px 16px;
+            font-family: Consolas, monospace;
+            font-size: 13px;
+            line-height: 1.6;
+            max-height: 180px;
+            overflow-y: auto;
+        }
+        .modal-overlay { position: fixed; top: 0; left: 0; width: 100%; height: 100%; background: rgba(0, 0, 0, 0.85); display: none; justify-content: center; align-items: center; z-index: 9999; }
+        .modal-content { background: var(--surface-color); border: 1px solid var(--border-color); border-radius: 16px; padding: 24px; width: 500px; max-width: 92vw; display: flex; flex-direction: column; box-shadow: 0 4px 15px rgba(0,0,0,0.5); }
+        .modal-header { color: var(--primary-color); font-size: 20px; font-weight: bold; margin-bottom: 15px; text-align: center;}
+        .modal-body { background: var(--bg-color); color: var(--text-main); padding: 20px; border-radius: 8px; text-align: center; font-size: 14px; line-height: 1.6; margin-bottom: 20px; flex: 1; }
+        .modal-footer { display: flex; justify-content: space-between; gap: 10px; }
+        .btn-agree { background: var(--primary-color); color: var(--on-primary); border: none; padding: 10px 20px; border-radius: 50px; cursor: pointer; font-weight: bold; transition: 0.2s;}
+        .btn-disagree { background: #f44336; color: white; border: none; padding: 10px 20px; border-radius: 50px; cursor: pointer; transition: 0.2s;}
+        .toast-container {
+            position: fixed; top: 30px; left: 50%; transform: translateX(-50%) translateY(-20px);
+            background-color: var(--primary-color); color: var(--on-primary);
+            padding: 15px 30px; border-radius: 8px; font-weight: bold; font-size: 16px;
+            box-shadow: 0 4px 12px rgba(0,0,0,0.3); opacity: 0; visibility: hidden; transition: all 0.3s ease; z-index: 10000;
+            display: flex; align-items: center; gap: 10px;
+        }
+        .toast-container.show { opacity: 1; visibility: visible; transform: translateX(-50%) translateY(0); }
+        .toast-error { background-color: var(--error-bg); color: var(--error-text); border: 1px solid var(--error-text); }
+        .btn-stop { background-color: var(--error-bg); color: var(--error-text); border: 1px solid var(--error-text); }
+        .btn-stop:hover { opacity: 0.85; }
+        @media (max-width: 768px) {
+            body { flex-direction: column; }
+            .sidebar { width: 100%; min-height: auto; position: static; flex-direction: row; align-items: center; justify-content: space-between; flex-wrap: wrap; gap: 10px; }
+            .logo { margin-bottom: 0; }
+            .nav-menu { flex-direction: row; flex: 0; }
+            .sidebar-footer { border-top: none; padding-top: 0; display: flex; align-items: center; gap: 10px; }
+            .theme-btn { margin-bottom: 0; width: auto; }
+            .sidebar-footer p { display: none; }
+            .main-content { padding: 20px 16px; }
+        }
+    </style>
+</head>
+<body data-theme="dark">
+    <div class="sidebar">
+        <div class="logo">
+            <img src="/favicon.ico" alt="Logo">
+            MouseNEL
+        </div>
+        <div class="nav-menu">
+            <a href="/" class="nav-item active">
+                <i class="fas fa-home"></i> 主页
+            </a>
+        </div>
+        <div class="sidebar-footer">
+            <button id="theme-toggle" class="theme-btn">
+                <i class="fas fa-sun"></i> 切换主题
+            </button>
+            <p>版本 v1.2</p>
+            <p>Made by MouseNEL</p>
+        </div>
+    </div>
+
+    <div class="main-content">
+        <div class="header">
+            <h1 class="page-title">MouseNEL</h1>
+            <p class="page-subtitle">欢迎使用MouseNEL，让我们开始游戏吧！</p>
+        </div>
+
+        <div class="warning-box">
+            <i class="fas fa-info-circle"></i>
+            <span><strong>注意：</strong>该软件仅供学习与娱乐，切勿用于违法用途，用户应当为自己的行为负责。</span>
+        </div>
+
+        <div class="card launch-card">
+            <div class="form-group">
+                <label><i class="fas fa-server"></i> 选择服务器</label>
+                <select id="server-select">
+                    <option value="">选择服务器</option>
+                </select>
+            </div>
+            <div class="form-group">
+                <label><i class="fas fa-user"></i> 选择账号</label>
+                <select id="account-select" disabled>
+                    <option value="random">随机账号</option>
+                </select>
+            </div>
+            <div style="display: flex; gap: 10px;">
+                <button id="launch-btn" class="btn-launch" style="flex: 1;">
+                    <i class="fas fa-play"></i> 启动游戏
+                </button>
+                <button id="stop-btn" class="btn-launch btn-stop" style="flex: 1; display: none;">
+                    <i class="fas fa-stop"></i> 停止游戏
+                </button>
+            </div>
+        </div>
+
+        <div class="info-grid">
+            <div class="card info-card">
+                <h3><i class="fas fa-info-circle"></i> 服务器信息</h3>
+                <div class="info-row">
+                    <span class="info-label"><i class="fas fa-server"></i> 名称:</span>
+                    <span id="current-server-name" class="info-value">未选择</span>
+                </div>
+            </div>
+            <div class="card info-card">
+                <h3><i class="fas fa-user-circle"></i> 账号信息</h3>
+                <div class="info-row">
+                    <span class="info-label"><i class="fas fa-user"></i> 用户名:</span>
+                    <span class="info-value">随机账号</span>
+                </div>
+                <div class="info-row">
+                    <span class="info-label"><i class="fas fa-id-card"></i> 类型:</span>
+                    <span class="info-value">随机账号</span>
+                </div>
+            </div>
+        </div>
+
+        <div id="log-box" style="display:none;"></div>
+
+        <div id="md-toast" class="toast-container">
+            <i id="toast-icon" class="fas fa-check-circle"></i>
+            <span id="toast-msg">游戏启动成功</span>
+        </div>
+
+        <div id="eula-modal" class="modal-overlay">
+            <div class="modal-content">
+                <div class="modal-header">最终用户许可协议 (EULA)</div>
+                <div class="modal-body">
+                    <p style="margin-bottom: 20px; font-size: 16px;">
+                        使用本程序前，请务必阅读并同意
+                        <strong style="color: var(--primary-color);">《MouseNEL 最终用户许可协议》</strong>
+                    </p>
+                    <p style="margin-bottom: 30px; font-size: 13px; color: var(--text-muted);">
+                        本协议包含重要的免责声明和使用限制，请仔细阅读。
+                    </p>
+                    <a href="https://docs.qq.com/document/DWWtiR0hSdm9tVFpo" target="_blank" class="btn-agree" style="display: inline-block; text-decoration: none; padding: 10px 25px;">
+                        <i class="fas fa-external-link-alt"></i> 点击查看完整协议
+                    </a>
+                </div>
+                <div class="modal-footer">
+                    <button class="btn-disagree" onclick="disagreeEULA()">拒绝并退出</button>
+                    <button class="btn-agree" onclick="agreeEULA()">我已阅读并同意</button>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <script>
+        const themeToggle = document.getElementById('theme-toggle');
+        const themeIcon = themeToggle.querySelector('i');
+        function setTheme(theme) {
+            document.body.setAttribute('data-theme', theme);
+            localStorage.setItem('theme', theme);
+            themeIcon.className = theme === 'light' ? 'fas fa-moon' : 'fas fa-sun';
+        }
+        const savedTheme = localStorage.getItem('theme') || 'dark';
+        setTheme(savedTheme);
+        themeToggle.addEventListener('click', () => {
+            const currentTheme = document.body.getAttribute('data-theme');
+            setTheme(currentTheme === 'dark' ? 'light' : 'dark');
+        });
+
+        document.addEventListener('DOMContentLoaded', function() {
+            const IS_LOCAL = location.protocol === 'file:';
+            const serverSelect = document.getElementById('server-select');
+            const launchBtn = document.getElementById('launch-btn');
+            const stopBtn = document.getElementById('stop-btn');
+            const logBox = document.getElementById('log-box');
+            const eulaModal = document.getElementById('eula-modal');
+            const currentServerName = document.getElementById('current-server-name');
+            const mdToast = document.getElementById('md-toast');
+            const toastMsg = document.getElementById('toast-msg');
+            const toastIcon = document.getElementById('toast-icon');
+
+            let isAgreedOnClient = false;
+            let localRunning = false;
+            let localLogs = [];
+            let logInterval = null;
+
+            async function api(url, options) {
+                if (!IS_LOCAL) {
+                    const res = await fetch(url, options);
+                    return res.json();
+                }
+                if (url === '/api/eula_status') {
+                    return { agreed: localStorage.getItem('eula_agreed') === '1' };
+                }
+                if (url === '/api/agree_eula') {
+                    localStorage.setItem('eula_agreed', '1');
+                    return { success: true };
+                }
+                if (url === '/api/servers') {
+                    return [
+                        { id: '1', name: '示例生存服' },
+                        { id: '2', name: '示例创造服' }
+                    ];
+                }
+                if (url === '/api/launch') {
+                    localRunning = true;
+                    localLogs = [
+                        '[本地模拟] 正在启动游戏进程...',
+                        '[本地模拟] 已连接到 127.0.0.1:25565',
+                        '[本地模拟] 启动成功'
+                    ];
+                    return { success: true };
+                }
+                if (url === '/api/stop') {
+                    localRunning = false;
+                    localLogs.push('[本地模拟] 游戏已停止');
+                    return { success: true };
+                }
+                if (url === '/api/status') {
+                    return { running: localRunning };
+                }
+                if (url === '/api/logs') {
+                    return localLogs;
+                }
+                return { success: false, message: '未知接口' };
+            }
+
+            api('/api/eula_status').then(data => {
+                if (!data.agreed) {
+                    eulaModal.style.display = 'flex';
+                } else {
+                    isAgreedOnClient = true;
+                }
+            });
+
+            window.agreeEULA = function() {
+                api('/api/agree_eula', { method: 'POST' })
+                    .then(data => {
+                        if (data.success) {
+                            isAgreedOnClient = true;
+                            eulaModal.style.display = 'none';
+                        } else {
+                            alert("保存协议同意状态失败: " + data.message);
+                        }
+                    });
+            };
+
+            window.disagreeEULA = function() {
+                alert("您必须同意协议才能使用本程序。");
+                document.body.innerHTML = '<div style="background:var(--bg-color);color:var(--text-main);width:100vw;height:100vh;display:flex;justify-content:center;align-items:center;font-size:24px;">您已拒绝协议，请关闭网页。</div>';
+            };
+
+            function showToast(message, isError = false) {
+                toastMsg.innerText = message;
+                if (isError) {
+                    mdToast.classList.add('toast-error');
+                    toastIcon.className = 'fas fa-times-circle';
+                } else {
+                    mdToast.classList.remove('toast-error');
+                    toastIcon.className = 'fas fa-check-circle';
+                }
+                mdToast.classList.add('show');
+                setTimeout(() => mdToast.classList.remove('show'), 3000);
+            }
+
+            api('/api/servers')
+                .then(servers => {
+                    servers.forEach(s => {
+                        serverSelect.innerHTML += `<option value="${s.id}" data-name="${s.name}">${s.name}</option>`;
+                    });
+                })
+                .catch(err => console.error("加载服务器失败:", err));
+
+            serverSelect.addEventListener('change', function() {
+                const selectedOption = this.options[this.selectedIndex];
+                if (this.value) {
+                    currentServerName.innerText = selectedOption.getAttribute('data-name');
+                } else {
+                    currentServerName.innerText = '未选择';
+                }
+            });
+
+            launchBtn.addEventListener('click', function() {
+                if (!isAgreedOnClient) {
+                    eulaModal.style.display = 'flex';
+                    return;
+                }
+                const serverId = serverSelect.value;
+                if (!serverId) { showToast('请先选择一个服务器', true); return; }
+                launchBtn.innerHTML = '<i class="fas fa-spinner fa-spin"></i> 启动中...';
+                launchBtn.disabled = true;
+                api('/api/launch', {
+                    method: 'POST',
+                    headers: { 'Content-Type': 'application/json' },
+                    body: JSON.stringify({ server_id: serverId })
+                })
+                .then(data => {
+                    launchBtn.innerHTML = '<i class="fas fa-play"></i> 启动游戏';
+                    launchBtn.disabled = false;
+                    if (data.success) {
+                        showToast('游戏启动成功，请使用 127.0.0.1:25565 进入游戏', false);
+                        launchBtn.style.display = 'none';
+                        stopBtn.style.display = 'inline-flex';
+                        startLogPolling();
+                    } else {
+                        showToast('游戏启动失败：' + data.message, true);
+                    }
+                })
+                .catch(() => {
+                    launchBtn.innerHTML = '<i class="fas fa-play"></i> 启动游戏';
+                    launchBtn.disabled = false;
+                    showToast('请求失败，请确认后端是否运行', true);
+                });
+            });
+
+            stopBtn.addEventListener('click', function() {
+                stopBtn.innerHTML = '<i class="fas fa-spinner fa-spin"></i> 停止中...';
+                stopBtn.disabled = true;
+                api('/api/stop', { method: 'POST' })
+                    .then(data => {
+                        stopBtn.innerHTML = '<i class="fas fa-stop"></i> 停止游戏';
+                        stopBtn.disabled = false;
+                        if (data.success) {
+                            showToast('游戏已停止', false);
+                            checkStatus();
+                        } else {
+                            showToast('停止失败：' + data.message, true);
+                        }
+                    })
+                    .catch(() => {
+                        stopBtn.innerHTML = '<i class="fas fa-stop"></i> 停止游戏';
+                        stopBtn.disabled = false;
+                        showToast('请求失败，请确认后端是否运行', true);
+                    });
+            });
+
+            function startLogPolling() {
+                if (logInterval) clearInterval(logInterval);
+                logBox.style.display = 'block';
+                logInterval = setInterval(() => {
+                    api('/api/logs').then(logs => {
+                        if (Array.isArray(logs)) {
+                            logBox.innerHTML = logs.join('<br>');
+                        }
+                    });
+                }, 1000);
+            }
+
+            function checkStatus() {
+                api('/api/status').then(data => {
+                    if (data.running) {
+                        launchBtn.style.display = 'none';
+                        stopBtn.style.display = 'inline-flex';
+                        launchBtn.disabled = false;
+                        launchBtn.innerHTML = '<i class="fas fa-play"></i> 启动游戏';
+                    } else {
+                        launchBtn.style.display = 'inline-flex';
+                        stopBtn.style.display = 'none';
+                        stopBtn.disabled = false;
+                        stopBtn.innerHTML = '<i class="fas fa-stop"></i> 停止游戏';
+                    }
+                });
+            }
+
+            checkStatus();
+            setInterval(checkStatus, 2000);
+        });
+    </script>
+</body>
+</html>
